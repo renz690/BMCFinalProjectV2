@@ -7,6 +7,7 @@ import 'package:my_app/widgets/product_card.dart';
 import 'package:my_app/screens/product_detail_screen.dart';
 import 'package:my_app/screens/cart_screen.dart';
 import 'package:provider/provider.dart';
+import 'package:my_app/screens/order_history_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -71,6 +72,17 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     );
                   },
+                ),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.receipt_long),
+            tooltip: 'My Orders',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const OrderHistoryScreen(),
                 ),
               );
             },
